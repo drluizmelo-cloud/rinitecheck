@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+
+<!-- ═══ PWA — Apple iOS/iPadOS/macOS ═══ -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="RiniteCheck">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f7f4ef">
+<meta name="msapplication-TileColor" content="#e85d26">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Ícone Apple (gerado em SVG inline via data URI) -->
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23e85d26'/%3E%3Ctext x='90' y='125' font-size='100' text-anchor='middle'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="152x152" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 152 152'%3E%3Crect width='152' height='152' rx='34' fill='%23e85d26'/%3E%3Ctext x='76' y='106' font-size='86' text-anchor='middle'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="120x120" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23e85d26'/%3E%3Ctext x='60' y='84' font-size='68' text-anchor='middle'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+
+<!-- Splash screens Apple (iPhone 14/15/16 Pro, iPad) -->
+<meta name="apple-touch-startup-image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1179 2556'%3E%3Crect width='1179' height='2556' fill='%23f7f4ef'/%3E%3Ctext x='589' y='1200' font-size='220' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8C%B8%3C/text%3E%3Ctext x='589' y='1450' font-size='72' text-anchor='middle' fill='%23e85d26' font-family='Georgia,serif' font-weight='900'%3ERiniteCheck%3C/text%3E%3C/svg%3E">
+
+<!-- Manifesto PWA inline (web app manifest via data URI) -->
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22RiniteCheck%22%2C%22short_name%22%3A%22RiniteCheck%22%2C%22description%22%3A%22Rinite%20n%C3%A3o%20tratada%20vira%20asma.%20Descubra%20se%20voc%C3%AA%20tem.%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23f7f4ef%22%2C%22theme_color%22%3A%22%23e85d26%22%2C%22lang%22%3A%22pt-BR%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27115%27%2520fill%3D%27%2523e85d26%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27360%27%2520font-size%3D%27300%27%2520text-anchor%3D%27middle%27%253E%25F0%259F%258C%25B8%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e85d26'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<title>Rinite não tratada vira asma. Será que você tem? — RiniteCheck</title>
+<!-- SEO -->
+<meta name="description" content="Faça o quiz clínico gratuito baseado em 3 instrumentos internacionais validados e descubra se você tem rinite alérgica em menos de 3 minutos.">
+<meta name="keywords" content="rinite alérgica, quiz rinite, teste rinite, rinite sintomas, alergologia, rinite check">
+<meta name="author" content="RiniteCheck">
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="🚨 Rinite não tratada vira asma. Será que você tem?">
+<meta property="og:description" content="Quiz clínico gratuito com 3 escalas validadas internacionalmente. 13 perguntas. Resultado em 2 minutos. Compartilhe com quem precisa saber.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=1200&h=630&fit=crop&crop=center">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://rinitecheck.com.br">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="RiniteCheck">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🚨 Rinite não tratada vira asma. Será que você tem?">
+<meta name="twitter:description" content="Quiz clínico gratuito com 3 escalas validadas. 13 perguntas. Resultado imediato.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=1200&h=630&fit=crop&crop=center">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ef;
+  --ink:#0f0d0a;
+  --c1:#e85d26;
+  --c2:#f0a500;
+  --c3:#1a7a4a;
+  --c4:#c0392b;
+  --card:#ffffff;
+  --border:#e8e2d8;
+  --muted:#9a9185;
+  --text:#2c2620;
+  --r:16px;
+  --st:env(safe-area-inset-top,0px);
+  --sb:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%}
+body{min-height:100dvh;overflow-x:hidden;padding-top:var(--st);padding-bottom:var(--sb)}
+
+
+/* ─────────────── TELA CONVITE (landing) ─────────────── */
+.lnd-hero{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:32px 22px;text-align:center
+}
+.lnd-icon{
+  width:90px;height:90px;border-radius:28px;background:var(--c1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:46px;margin:0 auto 24px;
+  box-shadow:0 12px 40px rgba(232,93,38,.35);
+  animation:bounce 2s ease-in-out infinite
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.lnd-ask{
+  font-family:'Fraunces',serif;font-weight:900;
+  font-size:clamp(26px,7vw,38px);line-height:1.15;
+  letter-spacing:-1px;color:var(--ink);margin-bottom:14px
+}
+.lnd-ask em{font-style:italic;color:var(--c1)}
+.lnd-sub{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:32px;max-width:340px;margin-left:auto;margin-right:auto}
+.lnd-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:32px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:100px;padding:7px 14px;
+  font-size:13px;font-weight:600;color:var(--text);
+  box-shadow:0 1px 4px rgba(0,0,0,.05)
+}
+.lnd-cta-wrap{width:100%;max-width:360px}
+.btn-cta-big{
+  width:100%;padding:20px 24px;border-radius:18px;border:none;
+  background:var(--c1);color:#fff;font-family:'DM Sans',sans-serif;
+  font-weight:700;font-size:17px;letter-spacing:-.2px;cursor:pointer;
+  box-shadow:0 8px 32px rgba(232,93,38,.38);
+  transition:transform .14s,box-shadow .14s;
+  -webkit-tap-highlight-color:transparent;
+  display:flex;align-items:center;justify-content:center;gap:10px
+}
+.btn-cta-big:active{transform:scale(.97)}
+.btn-cta-big .arrow{font-size:20px;transition:transform .2s}
+.btn-cta-big:hover .arrow{transform:translateX(4px)}
+.lnd-trust{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  margin-top:20px;flex-wrap:wrap
+}
+.trust-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);font-weight:600}
+
+/* ─────────────── COMPARTILHAR ─────────────── */
+.share-section{margin-top:4px}
+.share-ttl{
+  font-family:'Fraunces',serif;font-weight:800;font-size:18px;
+  color:var(--ink);margin-bottom:6px;letter-spacing:-.3px
+}
+.share-sub{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.share-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 12px;border-radius:14px;border:none;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:14px;
+  cursor:pointer;transition:transform .14s,box-shadow .14s;
+  -webkit-tap-highlight-color:transparent;color:#fff
+}
+.share-btn:active{transform:scale(.96)}
+.share-btn svg{width:20px;height:20px;flex-shrink:0}
+.sb-wpp{background:#25D366;box-shadow:0 4px 16px rgba(37,211,102,.3)}
+.sb-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);box-shadow:0 4px 16px rgba(220,39,67,.3)}
+.sb-fb{background:#1877F2;box-shadow:0 4px 16px rgba(24,119,242,.3)}
+.sb-tk{background:#010101;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.share-btn-full{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px;border-radius:14px;border:none;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:14px;
+  cursor:pointer;transition:transform .14s;
+  -webkit-tap-highlight-color:transparent;color:#fff;margin-bottom:9px
+}
+.share-btn-full:active{transform:scale(.97)}
+.sb-yt{background:#FF0000;box-shadow:0 4px 16px rgba(255,0,0,.28)}
+.share-copy{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px;border-radius:14px;
+  border:1.5px dashed var(--border);background:var(--card);
+  font-family:'DM Sans',sans-serif;font-weight:600;font-size:13px;
+  cursor:pointer;color:var(--muted);transition:border-color .2s,color .2s;
+  -webkit-tap-highlight-color:transparent
+}
+.share-copy:active{border-color:var(--c1);color:var(--c1)}
+.copy-feedback{
+  font-size:11px;color:var(--c3);font-weight:700;text-align:center;
+  margin-top:6px;height:16px;transition:opacity .3s
+}
+
+
+/* ═══ PWA — Splash / Install Banner ═══ */
+#pwa-banner{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;
+  background:#fff;border-top:1px solid #e8e2d8;
+  padding:16px 20px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 32px rgba(0,0,0,.12);
+  animation:slideUp .4s cubic-bezier(.16,1,.3,1)
+}
+#pwa-banner.show{display:flex;align-items:center;gap:14px}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.pwa-ico{width:48px;height:48px;border-radius:12px;background:#e85d26;
+  display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.pwa-info{flex:1}
+.pwa-title{font-weight:800;font-size:14px;color:#0f0d0a;margin-bottom:2px}
+.pwa-sub{font-size:12px;color:#9a9185;line-height:1.4}
+.pwa-btn{background:#e85d26;color:#fff;border:none;border-radius:10px;
+  padding:10px 16px;font-weight:700;font-size:13px;cursor:pointer;
+  white-space:nowrap;font-family:inherit}
+.pwa-close{background:none;border:none;color:#9a9185;font-size:20px;
+  cursor:pointer;padding:4px;flex-shrink:0}
+
+/* Instrução de instalação iOS */
+#ios-guide{
+  display:none;position:fixed;inset:0;z-index:10000;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+  align-items:flex-end;justify-content:center;padding:0 16px 24px
+}
+#ios-guide.show{display:flex}
+.ios-card{
+  background:#fff;border-radius:22px;padding:24px 20px;
+  width:100%;max-width:400px;position:relative
+}
+.ios-card h3{font-family:'Fraunces',serif;font-weight:900;font-size:20px;
+  color:#0f0d0a;margin-bottom:6px;letter-spacing:-.4px}
+.ios-card p{font-size:13px;color:#9a9185;line-height:1.7;margin-bottom:18px}
+.ios-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ios-step{display:flex;align-items:center;gap:12px;
+  background:#f7f4ef;border-radius:12px;padding:12px 14px}
+.ios-step-num{width:28px;height:28px;border-radius:50%;background:#e85d26;
+  color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0}
+.ios-step-tx{font-size:13px;font-weight:600;color:#2c2620;line-height:1.4}
+.ios-step-tx em{color:#e85d26;font-style:normal;font-weight:700}
+.ios-close{width:100%;padding:15px;border-radius:14px;border:none;
+  background:#e85d26;color:#fff;font-family:inherit;font-weight:700;
+  font-size:15px;cursor:pointer}
+.ios-arrow{
+  position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:12px solid transparent;
+  border-right:12px solid transparent;border-top:16px solid #fff
+}
+
+/* warm paper texture */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.6
+}
+
+/* screens */
+.scr{display:none;position:relative;z-index:1;min-height:100dvh;flex-direction:column;padding-bottom:44px;max-width:500px;margin:0 auto}
+.scr.on{display:flex;animation:su .4s cubic-bezier(.16,1,.3,1) both}
+@keyframes su{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* topbar */
+.tb{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--c1);display:flex;align-items:center;justify-content:center;
+  font-size:19px
+}
+.logo-tx{font-family:'Fraunces',serif;font-weight:900;font-size:17px;color:var(--ink);letter-spacing:-.3px}
+.logo-tx span{color:var(--c1)}
+.vr{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.4px}
+.btn-lnk{font-size:13px;color:var(--c1);background:none;border:none;cursor:pointer;font-weight:700;letter-spacing:-.1px}
+
+/* ─────────────── INTRO ─────────────── */
+.intro-hero{
+  margin:20px 22px 0;border-radius:24px;overflow:hidden;
+  padding:32px 24px 28px;
+  background:var(--ink);position:relative
+}
+.intro-hero::before{
+  content:'';position:absolute;top:-80px;right:-60px;
+  width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,93,38,.35) 0%,transparent 65%);
+  pointer-events:none
+}
+.intro-hero::after{
+  content:'';position:absolute;bottom:-50px;left:-30px;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,165,0,.2) 0%,transparent 65%);
+  pointer-events:none
+}
+.badge-live{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(232,93,38,.18);border:1px solid rgba(232,93,38,.35);
+  border-radius:100px;padding:5px 13px;
+  font-size:11px;font-weight:700;color:var(--c1);
+  letter-spacing:.6px;text-transform:uppercase;margin-bottom:18px;
+  position:relative;z-index:1
+}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--c1);animation:bl 1.6s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}
+.ih1{
+  font-family:'Fraunces',serif;font-weight:900;
+  font-size:clamp(26px,7vw,36px);line-height:1.1;
+  letter-spacing:-.8px;margin-bottom:12px;color:#fff;
+  position:relative;z-index:1
+}
+.ih1 em{font-style:italic;color:var(--c2)}
+.isub{font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:24px;position:relative;z-index:1}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:12px 8px;text-align:center}
+.sn{font-family:'Fraunces',serif;font-weight:800;font-size:22px;line-height:1;margin-bottom:3px}
+.sn.c1{color:var(--c1)}.sn.c2{color:var(--c2)}.sn.c3{color:#4dd98a}
+.sl{font-size:10px;color:rgba(255,255,255,.35);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+
+/* quiz list */
+.qlist{display:flex;flex-direction:column;gap:8px;margin:18px 22px 0}
+.qi{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 15px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.qib{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.b1{background:#fff0eb;border:1px solid #ffd5c5}
+.b2{background:#fff8e6;border:1px solid #ffe5a0}
+.b3{background:#eef8f3;border:1px solid #b8e8ce}
+.qii{flex:1}.qin{font-size:13px;font-weight:700;color:var(--ink)}.qis{font-size:11px;color:var(--muted);margin-top:2px}
+.qct{font-size:10px;font-weight:700;border-radius:6px;padding:3px 8px;flex-shrink:0}
+.ct1{background:#fff0eb;color:var(--c1)}.ct2{background:#fff8e6;color:#c68200}.ct3{background:#eef8f3;color:var(--c3)}
+
+/* CTA area */
+.cta{margin:20px 22px 0}
+.btn-go{
+  width:100%;padding:18px;border-radius:var(--r);border:none;
+  background:var(--c1);color:#fff;font-family:'DM Sans',sans-serif;
+  font-weight:700;font-size:16px;letter-spacing:-.2px;cursor:pointer;
+  box-shadow:0 6px 24px rgba(232,93,38,.35);
+  transition:transform .14s,box-shadow .14s;
+  -webkit-tap-highlight-color:transparent;position:relative;overflow:hidden
+}
+.btn-go::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-100%);transition:transform .5s}
+.btn-go:hover::before{transform:translateX(100%)}
+.btn-go:active{transform:scale(.97);box-shadow:0 3px 12px rgba(232,93,38,.25)}
+.btn-sec{
+  width:100%;padding:15px;border-radius:var(--r);
+  border:1.5px solid var(--border);background:transparent;
+  color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;margin-top:10px;transition:border-color .2s,color .2s;
+  -webkit-tap-highlight-color:transparent
+}
+.btn-sec:active{border-color:var(--c1);color:var(--c1)}
+.btn-wpp{
+  width:100%;padding:17px;border-radius:var(--r);border:none;
+  background:linear-gradient(90deg,#25D366,#1aab55);
+  color:#fff;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;
+  cursor:pointer;box-shadow:0 6px 24px rgba(37,211,102,.28);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:transform .14s;-webkit-tap-highlight-color:transparent;margin-top:16px
+}
+.btn-wpp:active{transform:scale(.97)}
+.btn-wpp svg{width:22px;height:22px}
+
+/* ─────────────── CADASTRO ─────────────── */
+.cad-wrap{padding:24px 22px 0;flex:1}
+.step-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--c1);color:#fff;border-radius:100px;
+  padding:4px 12px;font-size:11px;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px
+}
+.cad-ttl{font-family:'Fraunces',serif;font-weight:900;font-size:26px;letter-spacing:-.6px;color:var(--ink);margin-bottom:8px}
+.cad-sub{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:6px}
+.obrig-note{
+  display:flex;align-items:center;gap:7px;
+  background:#fff8e6;border:1px solid #ffe5a0;
+  border-radius:10px;padding:10px 14px;
+  font-size:12px;font-weight:700;color:#9a6000;
+  margin-bottom:24px
+}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px}
+.req-star{color:var(--c1);margin-left:1px}
+.fi{
+  width:100%;background:var(--card);
+  border:1.5px solid var(--border);border-radius:14px;
+  padding:15px 16px;font-family:'DM Sans',sans-serif;
+  font-size:16px;font-weight:500;color:var(--ink);
+  outline:none;transition:border-color .2s,box-shadow .2s;
+  -webkit-appearance:none
+}
+.fi::placeholder{color:#c5bfb5;font-weight:400}
+.fi:focus{border-color:var(--c1);box-shadow:0 0 0 3px rgba(232,93,38,.12)}
+.fi.err{border-color:var(--c4);box-shadow:0 0 0 3px rgba(192,57,43,.1)}
+.err-msg{font-size:12px;color:var(--c4);font-weight:600;margin-top:5px;display:none;padding-left:2px}
+.err-msg.show{display:block}
+
+/* progress steps */
+.steps{display:flex;align-items:center;gap:6px;margin-bottom:24px}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .3s}
+.step-dot.done{background:var(--c1)}
+.step-dot.active{background:var(--c1);box-shadow:0 0 0 3px rgba(232,93,38,.2)}
+.step-line{flex:1;height:2px;background:var(--border);border-radius:10px}
+.step-line.done{background:var(--c1)}
+
+/* ─────────────── QUIZ ─────────────── */
+.prog-wrap{padding:0 22px;margin-bottom:16px}
+.prog-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.pmod{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.pm1{color:var(--c1)}.pm2{color:#c68200}.pm3{color:var(--c3)}
+.pfr{font-size:13px;font-weight:700;color:var(--muted)}
+.ptrack{width:100%;height:4px;border-radius:10px;background:var(--border);overflow:hidden}
+.pfill{height:100%;border-radius:10px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.pf1{background:linear-gradient(90deg,var(--c1),var(--c2))}
+.pf2{background:linear-gradient(90deg,var(--c2),#e85d26)}
+.pf3{background:linear-gradient(90deg,var(--c3),var(--c2))}
+
+.qcard{
+  margin:0 22px 14px;background:var(--card);
+  border:1px solid var(--border);border-radius:22px;
+  padding:22px 20px;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+  position:relative;overflow:hidden
+}
+.qcard::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  border-radius:22px 22px 0 0
+}
+.qcc1::after{background:linear-gradient(90deg,var(--c1),var(--c2))}
+.qcc2::after{background:linear-gradient(90deg,var(--c2),var(--c1))}
+.qcc3::after{background:linear-gradient(90deg,var(--c3),var(--c2))}
+.qem{font-size:26px;margin-bottom:10px;display:block}
+.qtx{font-family:'Fraunces',serif;font-weight:800;font-size:17px;line-height:1.45;color:var(--ink);margin-bottom:6px}
+.qht{font-size:12px;color:var(--muted);line-height:1.6}
+
+.opts{display:flex;flex-direction:column;gap:8px;padding:0 22px}
+.opts.bin{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:14px;padding:14px 14px;cursor:pointer;
+  transition:all .18s cubic-bezier(.16,1,.3,1);
+  -webkit-tap-highlight-color:transparent;text-align:left;width:100%;
+  box-shadow:0 1px 3px rgba(0,0,0,.04)
+}
+.opts.bin .opt{flex-direction:column;align-items:flex-start;gap:7px;padding:16px 14px}
+.opt:hover{border-color:rgba(232,93,38,.4);background:#fffaf7}
+.opt.sel.om1{border-color:var(--c1);background:#fff5f0;transform:translateX(3px)}
+.opt.sel.om2{border-color:#c68200;background:#fffcf0;transform:translateX(3px)}
+.opt.sel.om3{border-color:var(--c3);background:#f0faf4;transform:translateX(3px)}
+.opts.bin .opt.sel{transform:none}
+.orad{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.orad::after{content:'';width:8px;height:8px;border-radius:50%;opacity:0;transition:opacity .18s}
+.opt.sel .orad::after{opacity:1;background:#fff}
+.opt.sel.om1 .orad{background:var(--c1);border-color:var(--c1)}
+.opt.sel.om2 .orad{background:#c68200;border-color:#c68200}
+.opt.sel.om3 .orad{background:var(--c3);border-color:var(--c3)}
+.olbl{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;flex:1}
+.opts.bin .olbl{font-size:13px;font-weight:600}
+.osco{font-size:11px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 7px;flex-shrink:0;color:var(--muted);border:1px solid var(--border)}
+.opt.sel.om1 .osco{color:var(--c1);border-color:rgba(232,93,38,.3);background:#fff5f0}
+.opt.sel.om2 .osco{color:#c68200;border-color:rgba(198,130,0,.3);background:#fffcf0}
+.opt.sel.om3 .osco{color:var(--c3);border-color:rgba(26,122,74,.3);background:#f0faf4}
+
+.nav{display:flex;gap:10px;padding:16px 22px 0;margin-top:auto}
+.btnb{
+  padding:15px 17px;border-radius:13px;
+  border:1.5px solid var(--border);background:transparent;
+  color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;gap:6px;
+  -webkit-tap-highlight-color:transparent;transition:all .18s
+}
+.btnb:hover{border-color:var(--c1);color:var(--c1)}
+.btnn{
+  flex:1;padding:15px;border-radius:13px;border:none;
+  color:#fff;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;
+  cursor:pointer;transition:opacity .18s,transform .14s;
+  -webkit-tap-highlight-color:transparent
+}
+.bn1{background:var(--c1);box-shadow:0 4px 16px rgba(232,93,38,.3)}
+.bn2{background:linear-gradient(90deg,#c68200,var(--c1));box-shadow:0 4px 16px rgba(198,130,0,.28)}
+.bn3{background:var(--c3);box-shadow:0 4px 16px rgba(26,122,74,.28)}
+.btnn:disabled{opacity:.25;cursor:not-allowed;box-shadow:none}
+.btnn:not(:disabled):active{transform:scale(.97)}
+
+/* ─────────────── LOADING ─────────────── */
+.lscr{
+  display:none;position:fixed;inset:0;background:var(--bg);
+  z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:20px
+}
+.lscr.on{display:flex}
+.l-flower{width:56px;height:56px;position:relative}
+.l-flower div{
+  position:absolute;width:20px;height:20px;border-radius:50%;
+  background:var(--c1);opacity:.7;animation:fp 1.2s ease-in-out infinite
+}
+.l-flower div:nth-child(1){top:0;left:50%;transform:translateX(-50%);animation-delay:0s}
+.l-flower div:nth-child(2){top:50%;right:0;transform:translateY(-50%);animation-delay:.2s}
+.l-flower div:nth-child(3){bottom:0;left:50%;transform:translateX(-50%);animation-delay:.4s}
+.l-flower div:nth-child(4){top:50%;left:0;transform:translateY(-50%);animation-delay:.6s}
+@keyframes fp{0%,100%{opacity:.2;transform:scale(.7) translateX(-50%)}50%{opacity:1;transform:scale(1.1) translateX(-50%)}}
+.l-flower div:nth-child(2){animation:fp2 1.2s ease-in-out infinite .2s}
+@keyframes fp2{0%,100%{opacity:.2;transform:scale(.7) translateY(-50%)}50%{opacity:1;transform:scale(1.1) translateY(-50%)}}
+.l-flower div:nth-child(3){animation:fp3 1.2s ease-in-out infinite .4s}
+@keyframes fp3{0%,100%{opacity:.2;transform:scale(.7) translateX(-50%)}50%{opacity:1;transform:scale(1.1) translateX(-50%)}}
+.l-flower div:nth-child(4){animation:fp4 1.2s ease-in-out infinite .6s}
+@keyframes fp4{0%,100%{opacity:.2;transform:scale(.7) translateY(-50%)}50%{opacity:1;transform:scale(1.1) translateY(-50%)}}
+.ltx{font-size:14px;color:var(--muted);font-weight:600}
+
+/* ─────────────── RESULT ─────────────── */
+.rpad{padding:20px 22px 0;flex:1}
+
+/* patient card */
+.pcarda{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:14px 16px;margin-bottom:20px;
+  box-shadow:0 1px 4px rgba(0,0,0,.05)
+}
+.pavi{
+  width:40px;height:40px;border-radius:50%;background:var(--c1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;color:#fff;font-family:'Fraunces',serif;font-weight:900
+}
+.pname{font-size:14px;font-weight:700;color:var(--ink)}
+.pmeta{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* score card */
+.score-card{
+  background:var(--ink);border-radius:22px;padding:28px 22px;
+  text-align:center;margin-bottom:16px;position:relative;overflow:hidden
+}
+.score-card::before{content:'';position:absolute;top:-70px;right:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(232,93,38,.3) 0%,transparent 65%);pointer-events:none}
+.score-card::after{content:'';position:absolute;bottom:-50px;left:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(240,165,0,.18) 0%,transparent 65%);pointer-events:none}
+.score-ring-wrap{position:relative;width:140px;height:140px;margin:0 auto 18px}
+.score-ring-wrap svg{transform:rotate(-90deg);position:relative;z-index:1}
+.score-inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.s-num{font-family:'Fraunces',serif;font-weight:900;font-size:38px;line-height:1;color:#fff}
+.s-of{font-size:12px;color:rgba(255,255,255,.4);font-weight:600;margin-top:2px}
+.res-pill{display:inline-flex;align-items:center;gap:6px;border-radius:100px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:10px;position:relative;z-index:1}
+.res-ttl{font-family:'Fraunces',serif;font-weight:900;font-size:24px;letter-spacing:-.5px;margin-bottom:8px;color:#fff;position:relative;z-index:1}
+.res-desc{font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;position:relative;z-index:1}
+
+/* breakdown */
+.bk-hd{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.bk-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.bk-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.bk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bk-nm{font-size:12px;font-weight:700;color:var(--text)}.bk-sc{font-size:12px;font-weight:700}
+.bk-track{width:100%;height:5px;background:var(--border);border-radius:10px;overflow:hidden}
+.bk-fill{height:100%;border-radius:10px;transition:width .9s cubic-bezier(.16,1,.3,1)}
+
+/* alert */
+.abox{border-radius:16px;padding:16px 18px;margin-bottom:14px;border:1px solid}
+.ag{background:#f0faf4;border-color:#b8e8ce}
+.ao{background:#fffbf0;border-color:#ffe5a0}
+.ar{background:#fff5f0;border-color:#ffc5b0}
+.ah{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.ai{font-size:18px}.att{font-size:14px;font-weight:700}
+.ag .att{color:var(--c3)}.ao .att{color:#9a6000}.ar .att{color:var(--c1)}
+.abody{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* divider */
+.divr{display:flex;align-items:center;gap:10px;margin:20px 0}
+.divr::before,.divr::after{content:'';flex:1;height:1px;background:var(--border)}
+.divr span{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+
+/* next step */
+.nstep{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:4px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.nstep-ttl{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.nstep-body{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:4px}
+
+.fn{font-size:11px;color:var(--muted);text-align:center;line-height:1.6;border-top:1px solid var(--border);padding-top:16px;margin-top:16px}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="lscr" id="LS">
+  <div class="l-flower"><div></div><div></div><div></div><div></div></div>
+  <div class="ltx">Calculando seu resultado…</div>
+</div>
+
+<!-- ══════════════ LANDING — TELA CONVITE ══════════════ -->
+<div class="scr on" id="s-landing">
+  <div class="tb">
+    <div class="logo">
+      <div class="logo-mark">🌸</div>
+      <div class="logo-tx">Rinite<span>Check</span></div>
+    </div>
+    <div class="vr">gratuito · 2025</div>
+  </div>
+
+  <div class="lnd-hero">
+    <div class="lnd-icon">🌸</div>
+    <h1 class="lnd-ask"><em>Rinite não tratada<br>vira asma.</em><br>Será que você tem?</h1>
+    <p class="lnd-sub">A rinite alérgica afeta <strong>1 em cada 3 brasileiros</strong> — e a maioria nunca foi diagnosticada. Faça o quiz clínico gratuito e descubra agora.</p>
+    <div class="lnd-chips">
+      <span class="chip">🤧 Espirros frequentes?</span>
+      <span class="chip">👃 Nariz entupido?</span>
+      <span class="chip">😴 Sono ruim?</span>
+      <span class="chip">👁️ Olhos irritados?</span>
+      <span class="chip">🔋 Cansaço sem causa?</span>
+    </div>
+    <div class="lnd-cta-wrap">
+      <button class="btn-cta-big" onclick="go('s-intro')">
+        Quero saber agora <span class="arrow">→</span>
+      </button>
+      <div class="lnd-trust">
+        <div class="trust-item">🔒 Sem cadastro prévio</div>
+        <div class="trust-item">⚡ 13 perguntas rápidas</div>
+        <div class="trust-item">🩺 3 escalas validadas</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ INTRO ══════════════ -->
+<div class="scr" id="s-intro">
+  <div class="tb">
+    <div class="logo">
+      <div class="logo-mark">🌸</div>
+      <div class="logo-tx">Rinite<span>Check</span></div>
+    </div>
+    <div class="vr">3 escalas · 2025</div>
+  </div>
+
+  <div class="intro-hero">
+    <div class="badge-live"><div class="bdot"></div>Avaliação Clínica</div>
+    <h1 class="ih1">Você tem<br><em>rinite alérgica?</em></h1>
+    <p class="isub">Quiz baseado em <strong style="color:#fff">3 instrumentos validados internacionalmente</strong>. Resultado em menos de 3 minutos.</p>
+    <div class="stats-row">
+      <div class="stat"><div class="sn c1">13</div><div class="sl">perguntas</div></div>
+      <div class="stat"><div class="sn c2">3min</div><div class="sl">duração</div></div>
+      <div class="stat"><div class="sn c3">3</div><div class="sl">escalas</div></div>
+    </div>
+  </div>
+
+  <div class="qlist">
+    <div class="qi">
+      <div class="qib b1">🏷️</div>
+      <div class="qii">
+        <div class="qin">ARIA Classification</div>
+        <div class="qis">OMS/WAO — duração e gravidade</div>
+      </div>
+      <div class="qct ct1">4 itens</div>
+    </div>
+    <div class="qi">
+      <div class="qib b2">👃</div>
+      <div class="qii">
+        <div class="qin">TNSS — Total Nasal Symptom Score</div>
+        <div class="qis">Gold standard em ensaios clínicos</div>
+      </div>
+      <div class="qct ct2">4 itens</div>
+    </div>
+    <div class="qi">
+      <div class="qib b3">🧠</div>
+      <div class="qii">
+        <div class="qin">Mini-RQLQ</div>
+        <div class="qis">Qualidade de vida — Juniper EF</div>
+      </div>
+      <div class="qct ct3">5 itens</div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <button class="btn-go" onclick="go('s-cad')">Iniciar avaliação →</button>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:12px">🔒 Seus dados ficam apenas no seu dispositivo</p>
+  </div>
+</div>
+
+<!-- ══════════════ CADASTRO ══════════════ -->
+<div class="scr" id="s-cad">
+  <div class="tb">
+    <div class="logo">
+      <div class="logo-mark">🌸</div>
+      <div class="logo-tx">Rinite<span>Check</span></div>
+    </div>
+    <button class="btn-lnk" onclick="go('s-intro')">← Voltar</button>
+  </div>
+
+  <div class="cad-wrap">
+    <div class="steps" id="stepsDots">
+      <div class="step-dot active" id="sd1"></div>
+      <div class="step-line" id="sl1"></div>
+      <div class="step-dot" id="sd2"></div>
+      <div class="step-line" id="sl2"></div>
+      <div class="step-dot" id="sd3"></div>
+    </div>
+
+    <div class="step-badge">Passo 1 de 2 — Identificação</div>
+    <h2 class="cad-ttl">Antes de começar,<br>quem é você?</h2>
+    <p class="cad-sub">Preencha os dados abaixo. Eles personalizam seu resultado e, se necessário, facilitam o agendamento com o especialista.</p>
+    <div class="obrig-note">⚠️ Todos os campos são obrigatórios</div>
+
+    <div class="fg">
+      <label class="fl" for="fN">Nome completo<span class="req-star">*</span></label>
+      <input class="fi" id="fN" type="text" placeholder="Ex.: Ana Paula Souza" autocomplete="name">
+      <div class="err-msg" id="eN">Nome deve ter pelo menos 10 caracteres.</div>
+    </div>
+
+    <div class="fg">
+      <label class="fl" for="fA">Idade<span class="req-star">*</span></label>
+      <input class="fi" id="fA" type="number" placeholder="Ex.: 34" min="5" max="99" autocomplete="off">
+      <div class="err-msg" id="eA">Informe uma idade válida (entre 5 e 99 anos).</div>
+    </div>
+
+    <div class="fg">
+      <label class="fl" for="fW">WhatsApp<span class="req-star">*</span></label>
+      <input class="fi" id="fW" type="tel" placeholder="Ex.: (61) 9 9999-9999" autocomplete="tel">
+      <div class="err-msg" id="eW">Informe um celular válido: DDD + 9 + 8 dígitos (ex: 61 9 9999-9999).</div>
+    </div>
+
+    <button class="btn-go" style="margin-top:8px" onclick="validateCad()">Próximo — ir para o quiz →</button>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6">
+      Dados usados apenas para personalizar seu resultado<br>e facilitar o agendamento, se necessário.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════ QUIZ ══════════════ -->
+<div class="scr" id="s-quiz">
+  <div class="tb" style="padding-bottom:14px">
+    <div class="logo">
+      <div class="logo-mark">🌸</div>
+      <div class="logo-tx">Rinite<span>Check</span></div>
+    </div>
+    <div id="qtlbl" style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px"></div>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-row">
+      <span class="pmod pm1" id="pmod">ARIA</span>
+      <span class="pfr" id="pfr">1 / 13</span>
+    </div>
+    <div class="ptrack">
+      <div class="pfill pf1" id="pfill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="qcard qcc1" id="qcard">
+    <span class="qem" id="qem">🏷️</span>
+    <div class="qtx" id="qtx">Pergunta</div>
+    <div class="qht" id="qht"></div>
+  </div>
+
+  <div class="opts" id="optsG"></div>
+
+  <div class="nav">
+    <button class="btnb" id="bBack" onclick="prevQ()">← Voltar</button>
+    <button class="btnn bn1" id="bNext" onclick="nextQ()" disabled>Próxima →</button>
+  </div>
+</div>
+
+<!-- ══════════════ RESULT ══════════════ -->
+<div class="scr" id="s-res">
+  <div class="tb">
+    <div class="logo">
+      <div class="logo-mark">🌸</div>
+      <div class="logo-tx">Rinite<span>Check</span></div>
+    </div>
+    <button class="btn-lnk" onclick="restart()">Refazer</button>
+  </div>
+
+  <div class="rpad">
+    <!-- patient card -->
+    <div class="pcarda">
+      <div class="pavi" id="pavi">?</div>
+      <div>
+        <div class="pname" id="pname">—</div>
+        <div class="pmeta" id="pmeta">—</div>
+      </div>
+    </div>
+
+    <!-- score card (dark) -->
+    <div class="score-card">
+      <div class="score-ring-wrap">
+        <svg viewBox="0 0 140 140" width="140" height="140">
+          <defs>
+            <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" id="rg1" stop-color="#e85d26"/>
+              <stop offset="100%" id="rg2" stop-color="#f0a500"/>
+            </linearGradient>
+          </defs>
+          <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="10"/>
+          <circle id="rarc" cx="70" cy="70" r="58" fill="none" stroke="url(#rg)" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="364" stroke-dashoffset="364"
+            style="transition:stroke-dashoffset 1.3s cubic-bezier(.16,1,.3,1)"/>
+        </svg>
+        <div class="score-inside">
+          <div class="s-num" id="snum">0</div>
+          <div class="s-of" id="sof">/ 31 pts</div>
+        </div>
+      </div>
+      <div class="res-pill" id="rpill">—</div>
+      <div class="res-ttl" id="rttl">—</div>
+      <p class="res-desc" id="rdesc"></p>
+    </div>
+
+    <div id="alertW"></div>
+
+    <div class="divr"><span>Detalhamento por escala</span></div>
+    <div class="bk-hd">📊 Pontuação por módulo</div>
+    <div class="bk-grid" id="bkgrid"></div>
+
+    <div id="wpSec" style="display:none">
+      <div class="divr"><span>Próximo passo</span></div>
+      <div class="nstep">
+        <div class="nstep-ttl">📞 Agendar avaliação com especialista</div>
+        <div class="nstep-body">Com base no seu resultado, recomendamos consulta presencial com especialista em Alergologia e Imunologia para diagnóstico e plano terapêutico personalizado.</div>
+        <button class="btn-wpp" onclick="openWpp()">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413A11.815 11.815 0 0012.05 0zm0 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884z"/>
+          </svg>
+          Agendar pelo WhatsApp agora
+        </button>
+      </div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px">Você será conectado diretamente ao especialista</p>
+    </div>
+
+
+    <!-- COMPARTILHAR -->
+    <div id="shareSection" class="share-section">
+      <div class="divr"><span>Compartilhar</span></div>
+      <div class="share-ttl">Conhece alguém que pode ter rinite?</div>
+      <p class="share-sub">Envie este quiz. Pode ajudar um amigo, familiar ou paciente a descobrir e tratar a tempo.</p>
+
+      <div class="share-grid">
+        <!-- WhatsApp -->
+        <button class="share-btn sb-wpp" onclick="shareNet('whatsapp')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413A11.815 11.815 0 0012.05 0zm0 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884z"/></svg>
+          WhatsApp
+        </button>
+        <!-- Instagram -->
+        <button class="share-btn sb-ig" onclick="shareNet('instagram')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </button>
+        <!-- Facebook -->
+        <button class="share-btn sb-fb" onclick="shareNet('facebook')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </button>
+        <!-- TikTok -->
+        <button class="share-btn sb-tk" onclick="shareNet('tiktok')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.93a8.11 8.11 0 004.77 1.52V7.01a4.85 4.85 0 01-1-.32z"/></svg>
+          TikTok
+        </button>
+      </div>
+
+      <!-- YouTube (full width) -->
+      <button class="share-btn-full sb-yt" onclick="shareNet('youtube')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        Compartilhar no YouTube / Stories
+      </button>
+
+      <!-- Copiar link -->
+      <button class="share-copy" onclick="copyLink()" id="btnCopy">
+        🔗 Copiar link do quiz
+      </button>
+      <div class="copy-feedback" id="copyFeedback"></div>
+    </div>
+
+    <div class="fn">
+      <strong style="color:var(--border)">Instrumentos utilizados:</strong><br>
+      ARIA Classification (OMS/WAO · Bousquet et al. 2008) · TNSS — Total Nasal Symptom Score (gold standard) · Mini-RQLQ (Juniper EF · J Allergy Clin Immunol)<br><br>
+      ⚠️ Finalidade educacional e de triagem. <strong>Não substitui diagnóstico médico especializado.</strong>
+    </div>
+    <button class="btn-sec" onclick="restart()" style="margin-top:14px">↩ Refazer avaliação</button>
+  </div>
+</div>
+
+<script>
+const DWPP = "5561991001718";
+
+const QS = [
+  // ── ARIA (4 itens, max 4) ──
+  {m:1,em:'🏷️',cc:'qcc1',mod:'ARIA — Frequência',pm:'pm1',bn:'bn1',
+   tx:'Com que frequência você tem sintomas nasais (espirros, coriza, coceira ou nariz entupido)?',
+   ht:'Considere as últimas 4 semanas',bin:true,
+   opts:[{l:'Menos de 4 dias/semana\nou < 4 semanas seguidas',s:0},{l:'4+ dias/semana E\n4+ semanas seguidas',s:1}],max:1},
+  {m:1,em:'😴',cc:'qcc1',mod:'ARIA — Sono',pm:'pm1',bn:'bn1',
+   tx:'A rinite prejudica o seu sono?',
+   ht:'Dificuldade para dormir ou acordar com sintomas nasais',bin:true,
+   opts:[{l:'Não —\ndurmo bem',s:0},{l:'Sim — sono\nprejudicado',s:1}],max:1},
+  {m:1,em:'💼',cc:'qcc1',mod:'ARIA — Trabalho / Estudos',pm:'pm1',bn:'bn1',
+   tx:'Os sintomas nasais atrapalham seu trabalho, estudos ou atividades cotidianas?',
+   ht:'Concentração, produtividade, atividades físicas e sociais',bin:true,
+   opts:[{l:'Não — faço tudo\nnormalmente',s:0},{l:'Sim — produtividade\nafetada',s:1}],max:1},
+  {m:1,em:'📊',cc:'qcc1',mod:'ARIA — Intensidade geral',pm:'pm1',bn:'bn1',
+   tx:'No geral, qual a intensidade dos seus sintomas nasais?',
+   ht:'Considere o impacto global no seu bem-estar',bin:true,
+   opts:[{l:'Leve — presente\nmas não incomoda',s:0},{l:'Moderado/intenso\n— bem incômodo',s:1}],max:1},
+
+  // ── TNSS (4 itens, max 12) ──
+  {m:2,em:'🫁',cc:'qcc2',mod:'TNSS — Obstrução nasal',pm:'pm2',bn:'bn2',
+   tx:'Nariz entupido (obstrução nasal) — qual a intensidade habitual?',
+   ht:'Dificuldade para respirar pelo nariz',
+   opts:[{l:'Nenhuma — respiro bem pelo nariz',s:0},{l:'Leve — quase não incomoda',s:1},{l:'Moderada — claramente incomoda',s:2},{l:'Intensa — constantemente entupido',s:3}],max:3},
+  {m:2,em:'💧',cc:'qcc2',mod:'TNSS — Coriza',pm:'pm2',bn:'bn2',
+   tx:'Coriza (secreção nasal escorrendo) — qual a intensidade?',
+   ht:'Secreção aquosa ou fluente pelo nariz',
+   opts:[{l:'Nenhuma — sem secreção',s:0},{l:'Leve — pouca, não incomoda muito',s:1},{l:'Moderada — presente e incomoda',s:2},{l:'Intensa — escorre constantemente',s:3}],max:3},
+  {m:2,em:'🤧',cc:'qcc2',mod:'TNSS — Espirros',pm:'pm2',bn:'bn2',
+   tx:'Espirros — com que frequência e intensidade?',
+   ht:'Especialmente ao acordar, na poeira ou exposição a alérgenos',
+   opts:[{l:'Nenhum relacionado à rinite',s:0},{l:'Leves — alguns isolados',s:1},{l:'Moderados — frequentes durante o dia',s:2},{l:'Intensos — crises que atrapalham tudo',s:3}],max:3},
+  {m:2,em:'😣',cc:'qcc2',mod:'TNSS — Coceira nasal',pm:'pm2',bn:'bn2',
+   tx:'Coceira nasal (prurido) — qual a intensidade?',
+   ht:'Sensação de comichão dentro do nariz',
+   opts:[{l:'Nenhuma',s:0},{l:'Leve — discreta, pouco incômodo',s:1},{l:'Moderada — frequente, bastante incômoda',s:2},{l:'Intensa — constante, insuportável',s:3}],max:3},
+
+  // ── Mini-RQLQ (5 itens, max 15) ──
+  {m:3,em:'👁️',cc:'qcc3',mod:'RQLQ — Olhos',pm:'pm3',bn:'bn3',
+   tx:'Nos últimos 7 dias, seus olhos foram afetados (coceira, lacrimejamento, vermelhidão)?',
+   opts:[{l:'Nada — sem sintomas oculares',s:0},{l:'Pouco — sintomas discretos',s:1},{l:'Moderadamente — frequentes e incômodos',s:2},{l:'Muito — intensos e constantes',s:3}],max:3},
+  {m:3,em:'🔋',cc:'qcc3',mod:'RQLQ — Cansaço',pm:'pm3',bn:'bn3',
+   tx:'Nos últimos 7 dias, sentiu cansaço ou fadiga por causa da rinite?',
+   ht:'Rinite mal controlada causa inflamação sistêmica e piora o sono',
+   opts:[{l:'Nenhum cansaço relacionado',s:0},{l:'Leve — não atrapalha muito',s:1},{l:'Moderado — impacta o dia a dia',s:2},{l:'Intenso — muito cansado sem grande esforço',s:3}],max:3},
+  {m:3,em:'🧩',cc:'qcc3',mod:'RQLQ — Concentração',pm:'pm3',bn:'bn3',
+   tx:'Nos últimos 7 dias, sua concentração foi prejudicada pelos sintomas nasais?',
+   ht:'"Névoa mental" — dificuldade de focar no trabalho ou estudos',
+   opts:[{l:'Não — sem impacto cognitivo',s:0},{l:'Leve — às vezes difícil de concentrar',s:1},{l:'Moderado — foco bastante comprometido',s:2},{l:'Muito — concentração seriamente afetada',s:3}],max:3},
+  {m:3,em:'😤',cc:'qcc3',mod:'RQLQ — Humor',pm:'pm3',bn:'bn3',
+   tx:'Nos últimos 7 dias, você se sentiu irritado ou de mau humor por causa dos sintomas?',
+   opts:[{l:'Não — humor estável',s:0},{l:'Às vezes — levemente mais irritado',s:1},{l:'Frequentemente — irritação constante',s:2},{l:'Muito — irritação intensa',s:3}],max:3},
+  {m:3,em:'🏃',cc:'qcc3',mod:'RQLQ — Atividades',pm:'pm3',bn:'bn3',
+   tx:'A rinite afetou suas atividades: esporte, lazer ou vida social nos últimos 7 dias?',
+   opts:[{l:'Nenhuma — sem restrições',s:0},{l:'Pouca — algumas restrições leves',s:1},{l:'Moderada — evito várias atividades',s:2},{l:'Muita — vida social e física bem limitada',s:3}],max:3},
+];
+
+const TMAX = QS.reduce((a,q)=>a+q.max,0); // 31
+
+let cq=0, ans=new Array(QS.length).fill(null);
+let pN='', pA='', pW='';
+
+// ── NAVEGAÇÃO ──────────────────────────────
+function go(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById(id);
+  el.classList.add('on');
+  el.style.animation='none';el.offsetHeight;el.style.animation='';
+  window.scrollTo(0,0);
+}
+function restart(){cq=0;ans=new Array(QS.length).fill(null);go('s-intro');}
+
+// ── VALIDAÇÃO CADASTRO ────────────────────
+function validateCad(){
+  let ok=true;
+  const n=document.getElementById('fN').value.trim();
+  const a=document.getElementById('fA').value.trim();
+  const w=document.getElementById('fW').value.trim();
+
+  // reset
+  ['fN','fA','fW'].forEach(id=>{
+    document.getElementById(id).classList.remove('err');
+  });
+  ['eN','eA','eW'].forEach(id=>{
+    document.getElementById(id).classList.remove('show');
+  });
+
+  if(!n||n.length<10){
+    document.getElementById('fN').classList.add('err');
+    document.getElementById('eN').classList.add('show');ok=false;
+  }
+  if(!a||isNaN(+a)||+a<5||+a>99){
+    document.getElementById('fA').classList.add('err');
+    document.getElementById('eA').classList.add('show');ok=false;
+  }
+  const wNum=w.replace(/\D/g,'');
+  // celular BR: DDD(2) + 9(1) + 8 digitos = 11 digitos, e o 3º dígito deve ser 9
+  const wValid = wNum.length===11 && wNum[2]==='9';
+  if(!w||!wValid){
+    document.getElementById('fW').classList.add('err');
+    document.getElementById('eW').classList.add('show');ok=false;
+  }
+  if(!ok){
+    document.querySelector('.fi.err').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  pN=n;pA=a;pW=w;
+  cq=0;ans=new Array(QS.length).fill(null);
+  render();go('s-quiz');
+}
+
+// ── QUIZ ──────────────────────────────────
+function render(){
+  const q=QS[cq],tot=QS.length;
+  document.getElementById('qtlbl').textContent=`Módulo ${q.m} de 3`;
+  const pm=document.getElementById('pmod');pm.textContent=q.mod;pm.className='pmod '+q.pm;
+  document.getElementById('pfr').textContent=`${cq+1} / ${tot}`;
+  const pf=document.getElementById('pfill');
+  pf.style.width=`${(cq/tot)*100}%`;
+  pf.className='pfill '+(q.m===1?'pf1':q.m===2?'pf2':'pf3');
+  const card=document.getElementById('qcard');card.className='qcard '+q.cc;
+  document.getElementById('qem').textContent=q.em;
+  document.getElementById('qtx').textContent=q.tx;
+  document.getElementById('qht').textContent=q.ht||'';
+
+  const g=document.getElementById('optsG');g.innerHTML='';
+  g.className='opts'+(q.bin?' bin':'');
+  q.opts.forEach((op,i)=>{
+    const sel=ans[cq]===i;
+    const btn=document.createElement('button');
+    btn.className='opt'+(sel?' sel':'')+' om'+q.m;
+    btn.innerHTML=`<div class="orad"></div><div class="olbl">${op.l.replace(/\n/g,'<br>')}</div>${!q.bin?`<div class="osco">${op.s}pt</div>`:''}`;
+    btn.onclick=()=>pick(i);
+    g.appendChild(btn);
+  });
+
+  const bb=document.getElementById('bBack');bb.style.display=cq===0?'none':'flex';
+  const bn=document.getElementById('bNext');
+  bn.disabled=ans[cq]===null;
+  bn.className='btnn '+q.bn+(ans[cq]===null?' disabled':'');
+  bn.textContent=cq===tot-1?'Ver resultado ✓':'Próxima →';
+}
+
+function pick(i){
+  ans[cq]=i;
+  document.querySelectorAll('.opt').forEach((b,j)=>b.classList.toggle('sel',j===i));
+  const q=QS[cq];
+  const bn=document.getElementById('bNext');
+  bn.disabled=false;bn.className='btnn '+q.bn;
+}
+
+function nextQ(){
+  if(ans[cq]===null)return;
+  if(cq<QS.length-1){cq++;render();window.scrollTo({top:0,behavior:'smooth'});}
+  else{
+    document.getElementById('LS').classList.add('on');
+    setTimeout(()=>{
+      document.getElementById('LS').classList.remove('on');
+      calcRes();go('s-res');
+    },1500);
+  }
+}
+function prevQ(){if(cq>0){cq--;render();window.scrollTo({top:0,behavior:'smooth'});}}
+
+// ── RESULTADO ─────────────────────────────
+function calcRes(){
+  const mods=[
+    {nm:'ARIA Classification',cl:getComputedStyle(document.documentElement).getPropertyValue('--c1').trim(),gr:['#e85d26','#f0a500'],max:4,sc:0},
+    {nm:'TNSS — Sintomas Nasais',cl:'#c68200',gr:['#c68200','#e85d26'],max:12,sc:0},
+    {nm:'Mini-RQLQ — Qualidade de Vida',cl:'#1a7a4a',gr:['#1a7a4a','#f0a500'],max:15,sc:0},
+  ];
+  let tot=0;
+  QS.forEach((q,i)=>{
+    if(ans[i]!==null){const s=q.opts[ans[i]].s;mods[q.m-1].sc+=s;tot+=s;}
+  });
+  const pct=tot/TMAX;
+
+  let cls,desc,at,attl,abody,pillTx,pillSt;
+  if(pct<0.25){
+    cls='Rinite improvável';
+    desc='Sua pontuação está na faixa de normalidade clínica. Os sintomas descritos não configuram padrão de rinite alérgica significativa. Observe a evolução e procure um médico se piorarem.';
+    at='ag';attl='Acompanhamento rotineiro suficiente';
+    abody='Mantenha ambientes ventilados, evite poeira doméstica e ácaros. Consulte seu médico anualmente ou caso os sintomas aumentem.';
+    pillTx='✅ Baixo risco';pillSt='background:#f0faf4;color:#1a7a4a;border:1px solid #b8e8ce';
+    document.getElementById('rg1').setAttribute('stop-color','#1a7a4a');
+    document.getElementById('rg2').setAttribute('stop-color','#4dd98a');
+    document.getElementById('rttl').style.color='#4dd98a';
+  } else if(pct<0.45){
+    cls='Rinite leve';
+    desc='Sintomas compatíveis com rinite alérgica leve (ARIA Leve-Intermitente). Uma avaliação médica confirma o diagnóstico e evita progressão para formas mais graves.';
+    at='ao';attl='Avaliação médica recomendada';
+    abody='Rinite leve não tratada pode evoluir. Um alergologista identifica seus alérgenos-gatilho e indica o tratamento mais adequado — desde anti-histamínicos até imunoterapia específica.';
+    pillTx='🟡 Rinite leve';pillSt='background:#fffbf0;color:#9a6000;border:1px solid #ffe5a0';
+    document.getElementById('rg1').setAttribute('stop-color','#f0a500');
+    document.getElementById('rg2').setAttribute('stop-color','#e85d26');
+    document.getElementById('rttl').style.color='#f0a500';
+  } else if(pct<0.65){
+    cls='Rinite moderada';
+    desc='Sintomas compatíveis com rinite moderada-persistente (ARIA). Impacto significativo em qualidade de vida, sono e produtividade. Avaliação especializada é fortemente indicada.';
+    at='ar';attl='Consulta especializada indicada';
+    abody='Rinite moderada não controlada eleva o risco de asma, sinusite crônica e otite. Corticosteróides intranasais e imunoterapia oferecem controle excelente. Não adie.';
+    pillTx='🟠 Rinite moderada';pillSt='background:#fff5f0;color:#c04010;border:1px solid #ffc5b0';
+    document.getElementById('rg1').setAttribute('stop-color','#e85d26');
+    document.getElementById('rg2').setAttribute('stop-color','#c04010');
+    document.getElementById('rttl').style.color='#e85d26';
+  } else {
+    cls='Rinite grave';
+    desc='Pontuação indica rinite alérgica grave com impacto severo em sono, qualidade de vida, produtividade e bem-estar. Busque avaliação médica especializada com urgência.';
+    at='ar';attl='⚠️ Consulta médica urgente';
+    abody='Rinite grave não tratada está associada a asma brônquica, sinusite crônica e prejuízo cognitivo. Imunoterapia alérgeno-específica pode tratar a causa da doença. Agende sua consulta agora.';
+    pillTx='🔴 Rinite grave';pillSt='background:#fff0f0;color:#c0392b;border:1px solid #ffb0b0';
+    document.getElementById('rg1').setAttribute('stop-color','#c0392b');
+    document.getElementById('rg2').setAttribute('stop-color','#e85d26');
+    document.getElementById('rttl').style.color='#ff6b5b';
+  }
+
+  // patient card
+  const inicial=pN.trim().charAt(0).toUpperCase();
+  document.getElementById('pavi').textContent=inicial;
+  document.getElementById('pname').textContent=pN;
+  document.getElementById('pmeta').textContent=`${pA} anos · 📱 ${pW}`;
+
+  // score ring
+  document.getElementById('snum').textContent=tot;
+  document.getElementById('sof').textContent=`/ ${TMAX} pts`;
+  setTimeout(()=>{document.getElementById('rarc').style.strokeDashoffset=364-(pct*364);},120);
+
+  const rp=document.getElementById('rpill');rp.textContent=pillTx;
+  rp.setAttribute('style',pillSt+';display:inline-flex;align-items:center;gap:6px;border-radius:100px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:10px;position:relative;z-index:1');
+  document.getElementById('rttl').textContent=cls;
+  document.getElementById('rdesc').textContent=desc;
+
+  // alert
+  document.getElementById('alertW').innerHTML=`<div class="abox ${at}"><div class="ah"><span class="ai">${at==='ag'?'✅':at==='ao'?'⚠️':'🚨'}</span><span class="att">${attl}</span></div><div class="abody">${abody}</div></div>`;
+
+  // breakdown
+  const bg=document.getElementById('bkgrid');bg.innerHTML='';
+  mods.forEach(md=>{
+    const p=md.sc/md.max;
+    const d=document.createElement('div');d.className='bk-item';
+    d.innerHTML=`<div class="bk-top"><span class="bk-nm">${md.nm}</span><span class="bk-sc" style="color:${md.cl}">${md.sc} / ${md.max}</span></div><div class="bk-track"><div class="bk-fill" style="width:0%;background:linear-gradient(90deg,${md.gr[0]},${md.gr[1]})" data-p="${p*100}"></div></div>`;
+    bg.appendChild(d);
+  });
+  setTimeout(()=>{document.querySelectorAll('.bk-fill').forEach(el=>{el.style.width=el.dataset.p+'%'});},280);
+
+  // whatsapp
+  document.getElementById('wpSec').style.display=pct>=0.25?'block':'none';
+
+  window._r={tot,cls,pct,mods,pN,pA,pW};
+}
+
+
+// ── COMPARTILHAMENTO ──────────────────────────────────
+const QUIZ_URL = encodeURIComponent(window.location.href);
+const QUIZ_URL_RAW = window.location.href;
+
+const SHARE_TEXT_SHORT = encodeURIComponent('🚨 Rinite não tratada vira asma. Será que você tem? Descubra agora com este quiz clínico gratuito!');
+const SHARE_TEXT_LONG  = encodeURIComponent('🚨 *Rinite não tratada vira asma. Será que você tem?*\n\nFiz este quiz clínico gratuito — 13 perguntas, resultado em 2 minutos — e fiquei surpreso com o resultado!\n\nFaça o seu agora 👇');
+
+function shareNet(net){
+  let url='';
+  switch(net){
+    case 'whatsapp':
+      url=`https://wa.me/?text=${SHARE_TEXT_LONG}%0A${QUIZ_URL}`;
+      break;
+    case 'facebook':
+      url=`https://www.facebook.com/sharer/sharer.php?u=${QUIZ_URL}&quote=${SHARE_TEXT_SHORT}`;
+      break;
+    case 'instagram':
+      // Instagram não tem API de share direto; abre o site e instrui o usuário
+      copyLink();
+      alert('✅ Link copiado!\n\nNo Instagram:\n1. Abra seus Stories\n2. Cole o link na caixa de texto ou use o sticker de Link\n3. Publique para seus seguidores!');
+      return;
+    case 'tiktok':
+      copyLink();
+      alert('✅ Link copiado!\n\nNo TikTok:\n1. Grave ou edite um vídeo\n2. Cole o link na bio ou descrição\n3. Mencione o quiz no vídeo!');
+      return;
+    case 'youtube':
+      copyLink();
+      alert('✅ Link copiado!\n\nNo YouTube:\n1. Cole o link na descrição do vídeo ou\n2. Use nos Stories/Community posts\n3. Chame nos comentários!');
+      return;
+  }
+  if(url) window.open(url,'_blank');
+}
+
+function copyLink(){
+  const txt=QUIZ_URL_RAW;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(()=>showCopyFeedback()).catch(()=>fallbackCopy(txt));
+  } else { fallbackCopy(txt); }
+}
+function fallbackCopy(txt){
+  const el=document.createElement('textarea');
+  el.value=txt;el.style.position='fixed';el.style.opacity='0';
+  document.body.appendChild(el);el.focus();el.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(el);
+  showCopyFeedback();
+}
+function showCopyFeedback(){
+  const fb=document.getElementById('copyFeedback');
+  if(!fb)return;
+  fb.textContent='✅ Link copiado! Cole onde quiser.';
+  fb.style.opacity='1';
+  setTimeout(()=>{fb.style.opacity='0';},3000);
+}
+
+// ── WHATSAPP ──────────────────────────────
+function openWpp(){
+  const d=window._r;
+  const pct=Math.round(d.pct*100);
+  const msg=`Olá! Meu nome é *${d.pN}*, ${d.pA} anos.\n📱 Meu WhatsApp: ${d.pW}\n\nRealizei a avaliação de rinite alérgica pelo *RiniteCheck* e gostaria de agendar uma consulta.\n\n🌸 *Resultado:* ${d.cls}\n🔢 *Pontuação:* ${d.tot}/${TMAX} pts (${pct}%)\n\n📊 *Por escala:*\n${d.mods.map(m=>`• ${m.nm}: ${m.sc}/${m.max}`).join('\n')}\n\nPoderia me informar a disponibilidade? Obrigado(a)!`;
+  window.open(`https://wa.me/${DWPP}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+</script>
+
+<!-- ═══ PWA Install Banner (Android/Desktop) ═══ -->
+<div id="pwa-banner">
+  <div class="pwa-ico">🌸</div>
+  <div class="pwa-info">
+    <div class="pwa-title">Instalar RiniteCheck</div>
+    <div class="pwa-sub">Adicione à tela inicial — abre como app</div>
+  </div>
+  <button class="pwa-btn" id="pwa-install-btn">Instalar</button>
+  <button class="pwa-close" id="pwa-close-btn">✕</button>
+</div>
+
+<!-- ═══ Guia de Instalação iOS ═══ -->
+<div id="ios-guide">
+  <div class="ios-card">
+    <h3>📲 Instalar no iPhone</h3>
+    <p>Adicione o RiniteCheck à sua tela inicial em 3 passos — funciona como um app nativo.</p>
+    <div class="ios-steps">
+      <div class="ios-step">
+        <div class="ios-step-num">1</div>
+        <div class="ios-step-tx">Toque no ícone <em>□↑ Compartilhar</em> no Safari (barra inferior)</div>
+      </div>
+      <div class="ios-step">
+        <div class="ios-step-num">2</div>
+        <div class="ios-step-tx">Role para baixo e toque em <em>"Adicionar à Tela de Início"</em></div>
+      </div>
+      <div class="ios-step">
+        <div class="ios-step-num">3</div>
+        <div class="ios-step-tx">Toque em <em>"Adicionar"</em> — o app 🌸 aparece na tela inicial!</div>
+      </div>
+    </div>
+    <button class="ios-close" onclick="document.getElementById('ios-guide').classList.remove('show')">Entendido!</button>
+  </div>
+</div>
+
+<!-- ═══ Service Worker + PWA Install Logic ═══ -->
+<script>
+// ── Service Worker (cache offline) ─────────────────────
+if('serviceWorker' in navigator){
+  const sw=`
+self.addEventListener('install',e=>{
+  e.waitUntil(
+    caches.open('rinitecheck-v1').then(c=>c.addAll(['./']))
+  );
+});
+self.addEventListener('fetch',e=>{
+  e.respondWith(
+    caches.match(e.request).then(r=>r||fetch(e.request))
+  );
+});
+  `;
+  const blob=new Blob([sw],{type:'application/javascript'});
+  const url=URL.createObjectURL(blob);
+  navigator.serviceWorker.register(url).catch(()=>{});
+}
+
+// ── Detectar iOS ────────────────────────────────────────
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
+const isInStandaloneMode=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+const isSafari=/^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+// ── Banner iOS: mostra após 4s se não instalado ─────────
+if(isIOS && isSafari && !isInStandaloneMode){
+  setTimeout(()=>{
+    const shown=sessionStorage.getItem('iosGuideShown');
+    if(!shown){
+      document.getElementById('ios-guide').classList.add('show');
+      sessionStorage.setItem('iosGuideShown','1');
+    }
+  },4000);
+}
+
+// ── Banner Android/Desktop: beforeinstallprompt ─────────
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  if(!isInStandaloneMode){
+    setTimeout(()=>document.getElementById('pwa-banner').classList.add('show'),3000);
+  }
+});
+
+document.getElementById('pwa-install-btn').addEventListener('click',async()=>{
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const{outcome}=await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    document.getElementById('pwa-banner').classList.remove('show');
+  }
+});
+
+document.getElementById('pwa-close-btn').addEventListener('click',()=>{
+  document.getElementById('pwa-banner').classList.remove('show');
+});
+
+window.addEventListener('appinstalled',()=>{
+  document.getElementById('pwa-banner').classList.remove('show');
+});
+
+// ── Botão de instalação flutuante na tela de intro ───────
+// Injetado dinamicamente quando disponível
+window.addEventListener('beforeinstallprompt',()=>{
+  const floatBtn=document.getElementById('float-install');
+  if(floatBtn) floatBtn.style.display='flex';
+});
+</script>
+
+</body>
+</html>
