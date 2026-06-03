@@ -1084,6 +1084,8 @@ function calcRes(){
   document.getElementById('wpSec').style.display=pct>=0.25?'block':'none';
 
   window._r={tot,cls,pct,mods,pN,pA,pW};
+  // Gravar no Google Sheets
+  gravarLead(cls, tot, mods);
 }
 
 
@@ -1140,6 +1142,28 @@ function showCopyFeedback(){
   fb.textContent='✅ Link copiado! Cole onde quiser.';
   fb.style.opacity='1';
   setTimeout(()=>{fb.style.opacity='0';},3000);
+}
+
+
+// ── GOOGLE SHEETS — Gravar lead ──────────────────────────
+const SHEETS_URL = "https://script.google.com/macros/s/AKfycbwNHleaYvja6nJu3Fllv3mgAjCU6me50bqz1kKYHCGmUPPMseXcZHQCw1IVG7C4PLjg/exec";
+
+function gravarLead(resultado, tot, mods) {
+  const payload = {
+    nome:      pN,
+    idade:     pA,
+    whatsapp:  pW,
+    resultado: resultado,
+    pontuacao: tot + "/" + TMAX,
+    modulos:   mods.map(m => m.nm + ": " + m.sc + "/" + m.max).join(" | ")
+  };
+
+  fetch(SHEETS_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).catch(() => {}); // silencioso — não interrompe o app
 }
 
 // ── WHATSAPP ──────────────────────────────
