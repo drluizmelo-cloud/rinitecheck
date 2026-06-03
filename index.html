@@ -1085,7 +1085,9 @@ function calcRes(){
 
   window._r={tot,cls,pct,mods,pN,pA,pW};
   // Gravar no Google Sheets
-  gravarLead(cls, tot, mods);
+  var pontuacaoStr = tot + "/" + TMAX;
+  var modulosStr = mods.map(function(m){ return m.nm + ": " + m.sc + "/" + m.max; }).join(" | ");
+  gravarLead(pN, pA, pW, cls, pontuacaoStr, modulosStr);
 }
 
 
@@ -1148,22 +1150,28 @@ function showCopyFeedback(){
 // ── GOOGLE SHEETS — Gravar lead ──────────────────────────
 const SHEETS_URL = "https://script.google.com/macros/s/AKfycbwNHleaYvja6nJu3Fllv3mgAjCU6me50bqz1kKYHCGmUPPMseXcZHQCw1IVG7C4PLjg/exec";
 
-function gravarLead(resultado, tot, mods) {
-  const payload = {
-    nome:      pN,
-    idade:     pA,
-    whatsapp:  pW,
+function gravarLead(nome, idade, whatsapp, resultado, pontuacao, modulos) {
+  var payload = {
+    nome:      nome,
+    idade:     idade,
+    whatsapp:  whatsapp,
     resultado: resultado,
-    pontuacao: tot + "/" + TMAX,
-    modulos:   mods.map(m => m.nm + ": " + m.sc + "/" + m.max).join(" | ")
+    pontuacao: pontuacao,
+    modulos:   modulos
   };
 
+  // Usar XMLHttpRequest (mais compatível com Apps Script no-cors)
+  var xhr = new XMLHttpRequest();
+  xhr.open("POST", SHEETS_URL, true);
+  xhr.setRequestHeader("Content-Type", "application/json");
+  xhr.send(JSON.stringify(payload));
+
+  // Fallback: também tentar via fetch
   fetch(SHEETS_URL, {
     method: "POST",
     mode: "no-cors",
-    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
-  }).catch(() => {}); // silencioso — não interrompe o app
+  }).catch(function(){});
 }
 
 // ── WHATSAPP ──────────────────────────────
